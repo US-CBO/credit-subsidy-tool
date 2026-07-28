@@ -1,0 +1,15 @@
+# Microsoft Office files
+*.xls[xm]
+*.docx
+*.pptx
+
+!credit-subsidy-tool.xlsm
+
+# Only inlcude README and LICENSE markdown files
+*.md
+!README.md
+!LICENSE.md
+
+# Nuisance OS files
+Thumbs.db
+.DB_Store
