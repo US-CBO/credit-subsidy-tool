@@ -180,7 +180,6 @@ Sub CalcAmortizationSchedule(ByVal disbursement_cashflows, default_cashflows, pe
         Else
             upb(period) = upb(period - 1) + CapInt(period) + disbursement(period) - prin_sch(period - 1)
         End If
-        prepayment(period) = upb(period) * prepayment_rate / nstep
     Next period
     
 
@@ -189,7 +188,9 @@ Sub CalcAmortizationSchedule(ByVal disbursement_cashflows, default_cashflows, pe
     For period = 1 To max_period
     
         If upb(period) > 0.0000001 Then
-            SurvivingUPB(period) = prob_surv(period - 1) * upb(period - 1) + disbursement(period)
+            SurvivingUPB(period) = prob_surv(period - 1) * (upb(period) - disbursement(period)) + disbursement(period)
+'            The prepayment rate applies only to loans that have not yet prepaid or defaulted
+            prepayment(period) = SurvivingUPB(period) * prepayment_rate / nstep
             If SurvivingUPB(period) > 0 Then
                 LostUPB(period) = prepayment(period) + default(period) / guar_pct
                 prob_surv(period) = prob_surv(period - 1) * (1 - LostUPB(period) / SurvivingUPB(period))
@@ -275,7 +276,7 @@ Sub CalcSurvivalProbability(ByVal disbursement_cashflows, default_cashflows, loa
     For period = 1 To max_period
     
         If upb(period) > 0.0000001 Then
-            SurvivingUPB(period) = prob_surv(period - 1) * upb(period - 1) + disbursement(period)
+            SurvivingUPB(period) = prob_surv(period - 1) * (upb(period) - disbursement(period)) + disbursement(period)
             If SurvivingUPB(period) > 0 Then
                 LostUPB(period) = prepayment(period) + default(period) / guar_pct
                 prob_surv(period) = prob_surv(period - 1) * (1 - LostUPB(period) / SurvivingUPB(period))
